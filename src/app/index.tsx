@@ -1,5 +1,5 @@
-
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const lifts = [
@@ -9,6 +9,7 @@ const lifts = [
 ];
 
 export default function HomeScreen() {
+  const router = useRouter();
   const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
 
   return (
@@ -38,8 +39,7 @@ export default function HomeScreen() {
 
         <Pressable
           style={styles.button}
-          onPress={() => Alert.alert('Log Workout', 'Workout logging is coming soon!')}
-        >
+          onPress={() => router.push('/workout')}        >
           <Text style={styles.buttonText}>+ Log Workout</Text>
         </Pressable>
 
