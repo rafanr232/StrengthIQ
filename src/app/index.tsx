@@ -1,98 +1,151 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+const lifts = [
+  { name: 'SQUAT', weight: 385 },
+  { name: 'BENCH', weight: 275 },
+  { name: 'DEADLIFT', weight: 525 },
+];
 
 export default function HomeScreen() {
+  const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content}>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <Text style={styles.logo}>StrengthIQ</Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Text style={styles.subtitle}>YOUR TRAINING DASHBOARD</Text>
+        <Text style={styles.heading}>Welcome, Rafan.</Text>
+        <Text style={styles.description}>Let's get stronger hagoo boy!</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <View style={styles.cardRow}>
+          {lifts.map((lift) => (
+            <View key={lift.name} style={styles.card}>
+              <Text style={styles.label}>{lift.name}</Text>
+              <Text style={styles.weight}>{lift.weight}</Text>
+              <Text style={styles.label}>lbs</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.totalCard}>
+          <Text style={styles.label}>POWERLIFTING TOTAL</Text>
+          <Text style={styles.total}>{total.toLocaleString()} lbs</Text>
+        </View>
+
+        <Pressable
+          style={styles.button}
+          onPress={() => Alert.alert('Log Workout', 'Workout logging is coming soon!')}
+        >
+          <Text style={styles.buttonText}>+ Log Workout</Text>
+        </Pressable>
+
+        <Text style={styles.sectionTitle}>Strength Progression</Text>
+
+        <View style={styles.totalCard}>
+          <Text style={styles.description}>
+            Your training analytics will appear here.
+          </Text>
+        </View>
+
+        <Text style={styles.footer}>STRENGTHIQ · PROTOTYPE V0.1</Text>
+
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    backgroundColor: '#101114',
+  },
+  content: {
+    padding: 20,
+    paddingBottom: 100,
+  },
+  logo: {
+    color: '#B6F34A',
+    fontSize: 28,
+    fontWeight: '900',
+    marginBottom: 35,
+  },
+  subtitle: {
+    color: '#999DA5',
+    fontSize: 11,
+    letterSpacing: 2,
+    marginBottom: 8,
+  },
+  heading: {
+    color: '#FFFFFF',
+    fontSize: 30,
+    fontWeight: 'bold',
+  },
+  description: {
+    color: '#999DA5',
+    fontSize: 14,
+    marginTop: 6,
+  },
+  cardRow: {
     flexDirection: 'row',
+    gap: 10,
+    marginTop: 28,
   },
-  safeArea: {
+  card: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    backgroundColor: '#1C1E24',
+    borderRadius: 16,
+    padding: 12,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  label: {
+    color: '#999DA5',
+    fontSize: 11,
+    fontWeight: '600',
   },
-  title: {
+  weight: {
+    color: '#B6F34A',
+    fontSize: 30,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  totalCard: {
+    backgroundColor: '#1C1E24',
+    borderRadius: 16,
+    padding: 20,
+    marginTop: 16,
+  },
+  total: {
+    color: '#FFFFFF',
+    fontSize: 34,
+    fontWeight: 'bold',
+    marginTop: 8,
+  },
+  button: {
+    backgroundColor: '#B6F34A',
+    borderRadius: 14,
+    padding: 18,
+    alignItems: 'center',
+    marginTop: 24,
+  },
+  buttonText: {
+    color: '#101114',
+    fontSize: 17,
+    fontWeight: 'bold',
+  },
+  sectionTitle: {
+    color: '#FFFFFF',
+    fontSize: 21,
+    fontWeight: 'bold',
+    marginTop: 30,
+  },
+  footer: {
+    color: '#666A73',
+    fontSize: 10,
     textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    letterSpacing: 2,
+    marginTop: 35,
   },
 });
